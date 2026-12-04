@@ -27,6 +27,9 @@ The live site is everything in the `docs/` folder. It is plain HTML, so there is
 ## Home page photo
 The hero photo (`docs/images/hero/`) is "North Island kōkako, Tiritiri Matangi" by Duncan from Wellington, NZ, from [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Callaeas_wilsoni,_Tiritiri_Matangi_Island_1.jpg), licensed [CC BY-SA 2.0](https://creativecommons.org/licenses/by-sa/2.0/) and resized. The licence requires the credit line shown on the photo, so keep it if the photo stays. To swap in your own photo, replace the files in that folder (same names) and remove or change the credit in `docs/index.html`.
 
+## Gallery photos
+The nine gallery photos (`docs/images/gallery/`) are sample photos of native birds and bush from Wikimedia Commons. Each has its photographer and licence (CC0, public domain, CC BY or CC BY-SA) shown under it on the Gallery page and listed in the `gallery` list in `docs/js/site.js`. Keep those credits while the photos are used. To add the group's own photos, save them as `name-480.jpg` and `name-800.jpg` (4:3 shape) in that folder and add an entry to the list.
+
 ## Before launch
 - Logo, photos, real text, map, committee names, membership fee, Givealittle link, bank account, contact email, charity number, iwi acknowledgement.
 - Connect the forms (for example Netlify Forms: add `name="..." data-netlify="true"` to each `<form>` and remove the "draft" messages in `site.js`).

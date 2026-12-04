@@ -38,7 +38,24 @@ const docs = [
  ['PDF','Constitution','Our rules as an incorporated society'],
  ['DOC','Membership form (printable)','For people who prefer paper']];
 
-const gallery = ['Trap line in the gully','Planting day','Tūī on flax','Volunteers at the gate','Ponga canopy','Dawn over the ridge','Kererū in the tawa','Seedlings in guards','Working bee lunch'];
+// Gallery: sample photos from Wikimedia Commons, used under the licences shown, until the group's own photos are ready.
+// file = name in images/gallery (without -480/-800 and extension). Keep the credit for any photo that has a licence.
+const LIC = {
+ 'CC0':'https://creativecommons.org/publicdomain/zero/1.0/',
+ 'CC BY 2.0':'https://creativecommons.org/licenses/by/2.0/',
+ 'CC BY 4.0':'https://creativecommons.org/licenses/by/4.0/',
+ 'CC BY-SA 3.0':'https://creativecommons.org/licenses/by-sa/3.0/',
+ 'CC BY-SA 4.0':'https://creativecommons.org/licenses/by-sa/4.0/'};
+const gallery = [
+ {file:'tui', cap:'Tūī feeding on harakeke flowers', alt:'A tūī with its white throat tufts perched on a flax flower stalk', by:'Bernard Spragg', lic:'CC0', src:'https://commons.wikimedia.org/wiki/File:The_Tui.NZ_(15057168499).jpg'},
+ {file:'kereru', cap:'Kererū in a kahikatea', alt:'A kererū, green and white, perched on a mossy kahikatea branch', by:'Jacqui Geux', lic:'CC BY 4.0', src:'https://commons.wikimedia.org/wiki/File:Kereru_on_a_kahikatea_branch,_Murphy%27s_Bush.jpg'},
+ {file:'bush', cap:'Dense native bush and tree ferns', alt:'A river running through a valley of dense native forest and tree ferns', by:'Pseudopanax', lic:'Public domain', src:'https://commons.wikimedia.org/wiki/File:View_from_Kaituna_Track_across_dense_native_bush_and_tree_ferns.jpg'},
+ {file:'piwakawaka', cap:'Pīwakawaka (fantail)', alt:'A pīwakawaka with its tail fanned, perched on a branch', by:'Bernard Spragg', lic:'CC0', src:'https://commons.wikimedia.org/wiki/File:Fantail._(Rhipidura_fuliginosa)_(27153400250).jpg'},
+ {file:'trap', cap:'A DOC 200 predator trap', alt:'A wooden DOC 200 trap box with a wire mesh end, set beside a gravel track', by:'Mike Dickison', lic:'CC BY 4.0', src:'https://commons.wikimedia.org/wiki/File:Brook_Waim%C4%81rama_MRD_11.jpg'},
+ {file:'ponga', cap:'A ponga frond unfurling', alt:'The curled tip of a young silver fern frond', by:'Steve Evans', lic:'CC BY 2.0', src:'https://commons.wikimedia.org/wiki/File:Cyathea_dealbata_(silver_fern_or_ponga)_frond.jpg'},
+ {file:'ruru', cap:'Ruru (morepork)', alt:'A ruru, a small brown owl, sitting among leafy branches', by:'JJ Harrison', lic:'CC BY-SA 3.0', src:'https://commons.wikimedia.org/wiki/File:Morepork_0A2A2534.jpg'},
+ {file:'kauri', cap:'Kauri forest, Waipoua', alt:'Tall kauri trunks rising through a native forest', by:'Szilas', lic:'Public domain', src:'https://commons.wikimedia.org/wiki/File:Waipoua_Forest,_group_of_kauri_trees.jpg'},
+ {file:'canopy', cap:'Bush canopy at sunset', alt:'Native forest canopy lit orange by the setting sun', by:'Michal Klajban', lic:'CC BY-SA 4.0', src:'https://commons.wikimedia.org/wiki/File:Bush_canopy_during_sunset_in_Lake_Kaniere_Scenic_Reserve,_West_Coast,_New_Zealand.jpg'}];
 
 /* ---------- Placeholder toggle (draft only) ---------- */
 const hp = $('#hideph');
@@ -111,12 +128,12 @@ $$('[data-type]').forEach(b => b.addEventListener('click', () => {
 /* ---------- Resources: documents ---------- */
 if ($('#docs')) $('#docs').innerHTML = docs.map(d => `<div class="res"><span class="ft">${d[0]}</span><div><b class="ph">${d[1]}</b><div class="note">${d[2]}</div></div></div>`).join('');
 
-/* ---------- Gallery placeholder tiles ---------- */
-if ($('#gal')) {
- const palettes = [['#cfe0ea','#9fbdb0','#4f7f69','#1d4d3b'],['#f6dfae','#b9cfc2','#6f9a86','#2b5a46'],['#dfe6ec','#a9bcc8','#56636e','#2c3a44']];
- $('#gal').innerHTML = gallery.map((c, i) => { seed = i * 97 + 11; const p = palettes[i % 3]; const y1 = 50 + rnd() * 30, y2 = 100 + rnd() * 30;
-  return `<figure><div class="ph-img"><svg viewBox="0 0 320 240" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><rect width="320" height="240" fill="${p[0]}"/><path d="M0 ${y1 + 60} C80 ${y1} 180 ${y1 + 70} 320 ${y1 + 20} V240 H0Z" fill="${p[1]}"/><path d="M0 ${y2 + 70} C100 ${y2 + 20} 200 ${y2 + 80} 320 ${y2 + 40} V240 H0Z" fill="${p[2]}"/><path d="M0 210 C120 190 220 220 320 200 V240 H0Z" fill="${p[3]}"/><g fill="none" stroke="#fff" stroke-width="3" opacity=".85"><rect x="134" y="94" width="52" height="40" rx="5"/><circle cx="160" cy="114" r="11"/></g></svg></div><figcaption>${c}</figcaption></figure>`; }).join('');
-}
+/* ---------- Gallery ---------- */
+if ($('#gal')) $('#gal').innerHTML = gallery.map(g => {
+ const set = ext => `images/gallery/${g.file}-480.${ext} 480w, images/gallery/${g.file}-800.${ext} 800w`;
+ const lic = LIC[g.lic] ? `<a href="${LIC[g.lic]}">${g.lic}</a>` : g.lic;
+ return `<figure><a class="photo" href="images/gallery/${g.file}-800.jpg"><picture><source type="image/webp" srcset="${set('webp')}" sizes="(max-width:600px) 100vw, 400px"><img src="images/gallery/${g.file}-800.jpg" srcset="${set('jpg')}" sizes="(max-width:600px) 100vw, 400px" width="800" height="600" alt="${g.alt}" loading="lazy" decoding="async"></picture></a><figcaption>${g.cap}<span class="credit">Photo: <a href="${g.src}">${g.by}</a>, ${lic}</span></figcaption></figure>`;
+}).join('');
 
 /* ---------- Forest: placeholder map ---------- */
 const m = $('#mapsvg');
