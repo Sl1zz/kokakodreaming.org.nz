@@ -1,0 +1,537 @@
+<!DOCTYPE html>
+<html lang="en-NZ">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Kōkako Dreaming is a community project restoring native bush so that kōkako and other taonga species can thrive again. Join, volunteer or donate.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 64 64%22%3E%3Ccircle cx=%2232%22 cy=%2232%22 r=%2232%22 fill=%22%231d4d3b%22/%3E%3Ccircle cx=%2234%22 cy=%2228%22 r=%2214%22 fill=%22%235f6c77%22/%3E%3Cellipse cx=%2242%22 cy=%2242%22 rx=%225%22 ry=%227%22 fill=%22%232a6bd6%22/%3E%3C/svg%3E">
+<title>Kōkako Dreaming</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Alegreya+Sans:ital,wght@0,400;0,500;0,700;0,800;1,400&display=swap" rel="stylesheet">
+<style>
+/* VOICE occasion, calm: a community bush restoration group
+   IDEA the dawn chorus over a ridge of native bush; kōkako slate grey with its blue wattle
+   PICTURE layered bush ridges at dawn with tree ferns and a kōkako on a branch
+   COLOUR white ground, deep bush green fields, kōkako slate, wattle blue accent, dawn gold sky
+   TYPE Alegreya Sans 800 display + Alegreya Sans text
+   LAYOUT full-bleed scene with title in the sky corner; inner pages: title band then two-column content, stacking under 600px */
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#0e1916);
+--ink:light-dark(#14211d,#e6eee9);
+--muted:light-dark(#4b5a55,#a9b8b2);
+--bush:light-dark(#1d4d3b,#1d4d3b);
+--bush2:light-dark(#2d6b52,#3f8a6c);
+--slate:light-dark(#56636e,#8d9aa5);
+--wattle:light-dark(#1f5fc8,#7aa6ff);
+--panel:light-dark(#f1f5f2,#15231f);
+--line:light-dark(#d5ded8,#2a3b35);
+--ph:light-dark(#fff1bf,#4b3f12);
+--phline:light-dark(#d8b32a,#c9a227);
+--sky1:light-dark(#f6dfae,#3b3550);
+--sky2:light-dark(#cfe0ea,#16233a)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{background:var(--bg);color:var(--ink);font:17px/1.6 "Alegreya Sans",system-ui,sans-serif;margin:0;overflow-x:clip}
+h1,h2,h3{font-weight:800;line-height:1.08;letter-spacing:-.015em;margin:0 0 .4em}
+h1{font-size:clamp(36px,6vw,58px)}
+h2{font-size:clamp(26px,3.4vw,36px)}
+h3{font-size:21px}
+p{margin:0 0 1em;max-width:68ch}
+a{color:var(--wattle)}
+.wrap{max-width:1240px;margin-inline:auto}
+.band{padding-block:clamp(28px,4vw,64px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.draft{background:var(--ph);border-bottom:1px solid var(--phline);font-size:14px;padding-block:6px;display:flex;gap:14px;flex-wrap:wrap;align-items:center;justify-content:space-between}
+.draft label{display:flex;gap:8px;align-items:center;cursor:pointer;white-space:nowrap}
+.draft input{width:18px;height:18px;min-height:0;margin:0;display:inline-block}
+header.band{padding-block:8px}
+nav li{flex:none}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:10;background:var(--bg);border-bottom:1px solid var(--line);padding-block:10px}
+body::before{content:"";position:fixed;top:0;left:0;right:0;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:11}
+.hd{display:flex;align-items:center;gap:16px;justify-content:space-between}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink);font-weight:800;font-size:21px;white-space:nowrap}
+.logo{width:44px;height:44px;border-radius:50%;border:2px dashed var(--phline);background:var(--ph);display:grid;place-items:center;font-size:11px;font-weight:700;color:var(--ink);flex:none}
+nav ul{list-style:none;margin:0;padding:0;display:flex;gap:2px;flex-wrap:wrap}
+nav a{display:block;padding:8px 10px;border-radius:6px;color:var(--ink);text-decoration:none;font-weight:500;white-space:nowrap}
+nav a:hover{background:var(--panel)}
+nav a[aria-current=true]{color:var(--bush2);box-shadow:inset 0 -3px 0 var(--bush2);border-radius:0}
+[data-page]{scroll-margin-top:calc(env(safe-area-inset-top,0px) + 72px)}
+#membership,#volunteers,#donate,#sponsorship{scroll-margin-top:calc(env(safe-area-inset-top,0px) + 72px)}
+html{scroll-behavior:smooth;overflow-x:clip}
+@media(max-width:1100px){.hd{flex-direction:column;align-items:stretch;gap:6px}.brand{font-size:19px}.brand .logo{width:34px;height:34px;font-size:9px}nav{overflow-x:auto;scrollbar-width:none;margin-inline:calc(-1*max(5vw,16px));padding-inline:max(5vw,16px)}nav::-webkit-scrollbar{display:none}nav ul{flex-wrap:nowrap}}
+.menu-btn{display:none;align-items:center;gap:8px;min-height:44px;padding:8px 14px;border:1px solid var(--line);border-radius:999px;background:var(--bg);color:var(--ink);font:700 16px/1 inherit;font-family:inherit;cursor:pointer}
+.menu-btn svg{width:20px;height:20px}
+.menu-btn .x{display:none}
+.menu-btn[aria-expanded=true] .x{display:block}
+.menu-btn[aria-expanded=true] .bars{display:none}
+@media(max-width:760px){
+ .hd{flex-direction:row;align-items:center}
+ .menu-btn{display:inline-flex}
+ nav{display:none;position:absolute;left:0;right:0;top:100%;margin:0;padding:6px max(5vw,16px) 14px;background:var(--bg);border-bottom:1px solid var(--line);box-shadow:0 14px 24px rgba(20,33,29,.14);max-height:calc(100svh - 80px);overflow-y:auto}
+ header.open nav{display:block}
+ nav ul{flex-direction:column;flex-wrap:nowrap;gap:0}
+ nav a{padding:13px 12px;font-size:18px;border-bottom:1px solid var(--line);border-radius:0}
+ nav li:last-child a{border-bottom:0}
+ nav a[aria-current=true]{box-shadow:inset 4px 0 0 var(--bush2);font-weight:700}
+}
+.ph{background:var(--ph);box-shadow:0 0 0 2px var(--ph);border-radius:2px}
+.phbox{border:2px dashed var(--phline);background:var(--ph);border-radius:10px;padding:14px 16px}
+.tag{display:inline-block;font-size:13px;font-weight:700;color:light-dark(#7a5d00,#f0d27a);margin-bottom:4px}
+body.clean .ph,body.clean .phbox{background:transparent;box-shadow:none;border-color:var(--line)}
+body.clean .tag{display:none}
+.hero{position:relative;min-height:min(86svh,700px);display:grid;align-content:start}
+.hero svg{position:absolute;inset:0;width:100%;height:100%}
+.hero .copy{position:relative;padding-top:clamp(8px,3vw,40px);width:100%}
+.hero .lede{width:fit-content;max-width:100%;padding:clamp(16px,2.4vw,28px);margin-left:calc(-1*clamp(16px,2.4vw,28px));border-radius:16px;background:rgba(250,246,234,.82);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);box-shadow:0 8px 30px rgba(20,33,29,.12)}
+@media(max-width:600px){.hero{min-height:0;padding-bottom:270px;background:#cfe0ea}.hero svg{top:auto;height:400px}.hero .lede{margin-left:0}}
+.hero h1{font-size:clamp(40px,6vw,68px);max-width:14ch;color:#14211d}
+.hero p{font-size:clamp(18px,2vw,21px);max-width:34ch;color:#1f2d29}
+.btns{display:flex;gap:10px;flex-wrap:wrap;margin-top:8px}
+.btn{display:inline-flex;align-items:center;min-height:44px;padding:10px 20px;border-radius:999px;font-weight:700;text-decoration:none;background:var(--bush);color:#fff;border:2px solid var(--bush);font-size:17px;cursor:pointer;font-family:inherit}
+.btn.alt{background:transparent;color:var(--ink);border-color:currentColor}
+.hero .btn.alt{color:#14211d}
+.btn:hover{filter:brightness(1.12)}
+.green{background:var(--bush);color:#eef5f0}
+.green a{color:#bcd4ff}
+.green .btn{background:#fff;color:var(--bush);border-color:#fff}
+.green .tag{color:#ffe7a0}
+.green .ph{background:#4c4a1f;box-shadow:0 0 0 2px #4c4a1f}
+body.clean .green .ph{background:transparent;box-shadow:none}
+.green .card{color:var(--ink)}
+.green .card .ph{background:var(--ph);box-shadow:0 0 0 2px var(--ph)}
+body.clean .green .card .ph{background:transparent;box-shadow:none}
+.panel{background:var(--panel)}
+.grid{display:grid;gap:clamp(16px,2.4vw,32px)}
+.g3{grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr))}
+.g2{grid-template-columns:repeat(auto-fit,minmax(min(100%,380px),1fr))}
+.split{grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);align-items:start}
+@media(max-width:760px){.split{grid-template-columns:minmax(0,1fr)}}
+.card{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:20px}
+.panel .card{border-color:transparent}
+.card h3{margin-top:4px}
+.icon{width:52px;height:52px;display:block;margin-bottom:8px}
+.pagehead{background:var(--bush);color:#eef5f0;padding-block:clamp(24px,3vw,40px)}
+.pagehead h1{font-size:clamp(32px,4.4vw,46px)}
+.pagehead p{font-size:20px;color:#d6e6dc}
+.crumb{font-size:15px;color:#bcd4c6;margin-bottom:6px}
+.fig{position:relative;min-height:420px;border-radius:12px;overflow:hidden;border:1px solid var(--line)}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(9em,1fr));gap:12px;margin-block:16px}
+.fact b{display:block;font-size:clamp(26px,3vw,34px);font-weight:800;line-height:1.1;color:var(--bush2)}
+.fact span{font-size:15px;color:var(--muted)}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:16px}
+th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-weight:700;color:var(--muted);font-size:15px}
+td.num{white-space:nowrap;font-weight:700}
+form .row{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr))}
+label.f{display:block;font-weight:600;font-size:15px;margin-bottom:12px}
+input,select,textarea{display:block;width:100%;font:16px/1.4 inherit;font-family:inherit;padding:10px 12px;border:1px solid var(--slate);border-radius:8px;background:var(--bg);color:var(--ink);margin-top:4px;min-height:44px}
+input:focus,select:focus,textarea:focus{outline:3px solid color-mix(in srgb,var(--wattle) 40%,transparent);border-color:var(--wattle)}
+.chk{display:flex;gap:8px;align-items:center;font-size:16px;margin-bottom:6px}
+.chk input{width:20px;height:20px;min-height:0;margin:0}
+.note{font-size:15px;color:var(--muted)}
+.ok{margin-top:12px;padding:12px 14px;border-radius:8px;background:var(--panel);border-left:4px solid var(--bush2)}
+.steps{counter-reset:s;list-style:none;padding:0;margin:0}
+.steps li{counter-increment:s;position:relative;padding-left:52px;margin-bottom:18px}
+.steps li::before{content:counter(s);position:absolute;left:0;top:0;width:36px;height:36px;border-radius:50%;background:var(--bush);color:#fff;display:grid;place-items:center;font-weight:800}
+.ev{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:4px 24px;padding-block:20px;border-bottom:1px solid var(--line)}
+.ev .d{font-weight:800;line-height:1;color:var(--bush2);text-align:center;min-width:72px}
+.ev .d b{display:block;font-size:40px}
+.ev .d span{font-size:15px}
+.ev h3{margin:0 0 4px}
+.meta{font-size:15px;color:var(--muted);margin-bottom:6px}
+.gal{display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(min(100%,240px),1fr))}
+.gal figure{margin:0}
+.gal .ph-img{aspect-ratio:4/3;border-radius:10px;overflow:hidden;position:relative;border:2px dashed var(--phline)}
+.gal svg{width:100%;height:100%;display:block}
+.gal figcaption{font-size:15px;color:var(--muted);padding-top:6px}
+.person{display:flex;gap:14px;align-items:center}
+.av{width:64px;height:64px;border-radius:50%;background:var(--panel);border:2px dashed var(--phline);display:grid;place-items:center;font-weight:800;color:var(--slate);flex:none}
+.links li{margin-bottom:10px}
+.res{display:flex;gap:14px;align-items:flex-start;padding:14px 0;border-bottom:1px solid var(--line)}
+.res .ft{font-size:13px;font-weight:800;background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:6px 8px;white-space:nowrap;color:var(--slate)}
+footer{background:#10241c;color:#cfe0d6;font-size:16px}
+footer a{color:#e6efe9;text-decoration:none}
+footer a:hover{text-decoration:underline}
+footer h3{color:#fff;font-size:18px}
+footer ul{list-style:none;padding:0;margin:0}
+footer li{margin-bottom:6px}
+.fgrid{display:grid;gap:28px;grid-template-columns:minmax(0,1.4fr) repeat(3,minmax(0,1fr))}
+@media(max-width:760px){.fgrid{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.fgrid>:first-child{grid-column:1/-1}}
+footer li{overflow-wrap:anywhere}
+footer .ph{color:#14211d}
+body.clean footer .ph{color:inherit}
+.small{font-size:14px;color:#9fb5a9;border-top:1px solid #2a4237;margin-top:28px;padding-top:16px}
+@media(prefers-reduced-motion:no-preference){.notes path{animation:drift 6s ease-in-out infinite alternate}}
+@keyframes drift{from{transform:translate(0,0);opacity:.35}to{transform:translate(-14px,-8px);opacity:.9}}
+</style>
+</head>
+<body>
+
+<div class="draft band"><span><b>Draft preview.</b> Text, logo, photos and map are placeholders until the board supplies them. Yellow marks what still needs real content.</span><label><input type="checkbox" id="hideph"> Hide yellow placeholder marks</label></div>
+
+<header class="band"><div class="wrap hd">
+ <a class="brand" href="#home"><span class="logo">LOGO</span>Kōkako Dreaming</a>
+ <button class="menu-btn" type="button" aria-expanded="false" aria-controls="nav"><svg class="bars" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 5h14M3 10h14M3 15h14" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg><svg class="x" viewBox="0 0 20 20" aria-hidden="true"><path d="M5 5l10 10M15 5L5 15" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>Menu</button>
+ <nav id="nav" aria-label="Sections"><ul>
+  <li><a href="#home">Home</a></li>
+  <li><a href="#about">About us</a></li>
+  <li><a href="#forest">The Forest Area</a></li>
+  <li><a href="#support">Support us</a></li>
+  <li><a href="#resources">Resources</a></li>
+  <li><a href="#gallery">Gallery</a></li>
+  <li><a href="#events">Events</a></li>
+  <li><a href="#contact">Contact us</a></li>
+ </ul></nav>
+</div></header>
+
+<main>
+<!-- HOME -->
+<section data-page="home" id="home">
+ <div class="hero band">
+  <svg viewBox="0 -160 1200 800" preserveAspectRatio="xMaxYMax slice" aria-hidden="true">
+   <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#cfe0ea"/><stop offset=".75" stop-color="#f6dfae"/></linearGradient>
+    <linearGradient id="far" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9fbdb0"/><stop offset="1" stop-color="#b9cfc2"/></linearGradient>
+    <symbol id="fern" viewBox="-60 -150 120 150"><path d="M-3 0 L-2 -110 L2 -110 L3 0Z" fill="currentColor"/><g fill="currentColor"><path d="M0-112 C-25-130 -50-128 -60-112 C-40-120 -20-118 0-108Z"/><path d="M0-112 C25-130 50-128 60-112 C40-120 20-118 0-108Z"/><path d="M0-114 C-18-140 -35-150 -48-148 C-30-140 -15-128 0-110Z"/><path d="M0-114 C18-140 35-150 48-148 C30-140 15-128 0-110Z"/><path d="M0-114 C-4-135 -2-148 4-150 C2-138 3-126 0-110Z"/><path d="M0-110 C-30-108 -52-96 -58-84 C-40-96 -20-102 0-106Z"/><path d="M0-110 C30-108 52-96 58-84 C40-96 20-102 0-106Z"/></g></symbol>
+    <symbol id="tree" viewBox="-60 -200 120 200"><rect x="-3" y="-120" width="6" height="120" fill="currentColor"/><g fill="currentColor"><ellipse cx="0" cy="-150" rx="40" ry="38"/><ellipse cx="-30" cy="-128" rx="28" ry="22"/><ellipse cx="32" cy="-132" rx="30" ry="24"/><ellipse cx="6" cy="-180" rx="26" ry="22"/></g></symbol>
+   </defs>
+   <rect y="-160" width="1200" height="800" fill="url(#sky)"/>
+   <circle cx="930" cy="250" r="70" fill="#fbecc8"/>
+   <path d="M0 400 C150 330 280 360 420 320 C560 280 700 340 840 300 C980 260 1100 300 1200 280 V640 H0Z" fill="url(#far)"/>
+   <g id="midtrees" color="#6f9a86"></g>
+   <path d="M0 470 C200 420 360 460 520 430 C700 395 860 450 1020 420 C1100 405 1160 410 1200 400 V640 H0Z" fill="#4f7f69"/>
+   <g id="neartrees" color="#2b5a46"></g>
+   <path d="M0 560 C200 520 420 560 640 535 C860 510 1040 545 1200 520 V640 H0Z" fill="#1d4d3b"/>
+   <g id="ferns" color="#143a2c"></g>
+   <!-- branch + kōkako -->
+   <path d="M1200 360 C1100 372 1010 380 930 392 C905 396 880 394 860 400" stroke="#3b2f25" stroke-width="9" fill="none" stroke-linecap="round"/>
+   <path d="M1010 381 C1030 360 1060 350 1080 352" stroke="#3b2f25" stroke-width="5" fill="none" stroke-linecap="round"/>
+   <g fill="#2e5c45"><ellipse cx="1080" cy="350" rx="16" ry="7" transform="rotate(-20 1080 350)"/><ellipse cx="1064" cy="344" rx="14" ry="6" transform="rotate(25 1064 344)"/><ellipse cx="880" cy="396" rx="14" ry="6" transform="rotate(-30 880 396)"/></g>
+   <g transform="translate(985 300)">
+    <path d="M-6 74 L-26 150 L-10 150 L4 76Z" fill="#46515b"/>
+    <ellipse cx="0" cy="40" rx="38" ry="48" fill="#5f6c77"/>
+    <path d="M-30 20 C-40 60 -20 90 6 88 C-10 70 -18 45 -30 20Z" fill="#4a5661"/>
+    <ellipse cx="14" cy="34" rx="18" ry="30" fill="#76838e"/>
+    <circle cx="14" cy="-12" r="26" fill="#5f6c77"/>
+    <path d="M-2 -20 C10 -30 30 -26 44 -14 L36 -4 C24 -12 8 -12 -2 -8Z" fill="#141a1f"/>
+    <circle cx="20" cy="-15" r="3.4" fill="#e9eef2"/>
+    <path d="M36 -16 L58 -8 L36 2Z" fill="#141a1f"/>
+    <ellipse cx="34" cy="8" rx="7" ry="10" fill="#2a6bd6"/>
+    <path d="M-4 86 L-6 96 M10 86 L12 96" stroke="#2a2f35" stroke-width="4" stroke-linecap="round"/>
+   </g>
+   <g class="notes" fill="none" stroke="#56636e" stroke-width="3" stroke-linecap="round" opacity=".6">
+    <path d="M1060 250 c8 -10 16 -10 24 0 c8 10 16 10 24 0"/>
+    <path d="M1080 215 c8 -10 16 -10 24 0"/>
+   </g>
+  </svg>
+  <div class="wrap copy"><div class="lede">
+   <h1>Bringing the dawn chorus home</h1>
+   <p class="ph">Kōkako Dreaming is a community project restoring native bush so that kōkako and other taonga species can thrive here again.</p>
+   <div class="btns"><a class="btn" href="#membership">Become a member</a><a class="btn alt" href="#volunteers">Volunteer with us</a></div>
+  </div></div>
+ </div>
+
+ <div class="band"><div class="wrap grid split">
+  <div><span class="tag">Placeholder: short welcome</span><h2>What we do</h2>
+   <p class="ph">We control predators, plant and release native seedlings, keep weeds in check and monitor how the forest responds. Everything is done by local volunteers working alongside landowners and partners.</p>
+   <p class="ph">Our long-term dream is to hear kōkako singing in this forest again.</p>
+   <a href="#about">Read about our vision →</a></div>
+  <div class="grid" style="gap:14px">
+   <div class="card"><h3>Predator control</h3><p class="ph" style="margin:0">Trap lines for rats, stoats and possums, checked by volunteers.</p></div>
+   <div class="card"><h3>Planting and weeding</h3><p class="ph" style="margin:0">Planting days and weed control to help the bush recover.</p></div>
+   <div class="card"><h3>Monitoring</h3><p class="ph" style="margin:0">Bird counts and tracking tunnels show us what is working.</p></div>
+  </div>
+ </div></div>
+
+ <div class="band green"><div class="wrap">
+  <h2>Three ways to help</h2>
+  <div class="grid g3" style="margin-top:20px">
+   <div><h3>Join as a member</h3><p>Members keep the project going and have a say in its direction.</p><a class="btn" href="#membership">Membership</a></div>
+   <div><h3>Lend a hand</h3><p>Check traps, plant trees or help behind the scenes. No experience needed.</p><a class="btn" href="#volunteers">Volunteer</a></div>
+   <div><h3>Sponsor or donate</h3><p>Fund traps, plants and monitoring gear for the forest.</p><a class="btn" href="#donate">Donate</a></div>
+  </div>
+ </div></div>
+
+</section>
+
+<!-- ABOUT -->
+<section data-page="about" id="about">
+ <div class="band pagehead"><div class="wrap"><h1>About us</h1><p>Who we are and what we are working towards.</p></div></div>
+ <div class="band"><div class="wrap grid split">
+  <div>
+   <h2>Our vision</h2>
+   <div class="phbox"><span class="tag">Placeholder: vision statement from the board</span><p style="font-size:22px;font-weight:700;margin:0">A thriving native forest, alive with birdsong, where kōkako return to breed.</p></div>
+   <h2 style="margin-top:32px">Our story</h2>
+   <p class="ph">How the project started, who started it and when. A paragraph or two about the land, the people and why this forest matters to the community.</p>
+   <p class="ph">What has been achieved so far, for example the number of traps set, trees planted and volunteers involved.</p>
+  </div>
+  <div class="card panel"><h3>What guides us</h3>
+   <ul class="ph"><li>Working with mana whenua and landowners</li><li>Decisions based on monitoring</li><li>Safe, welcoming volunteering for all ages</li><li>Being open about how funds are spent</li></ul>
+   <p class="note">Placeholder values, to be agreed by the board.</p></div>
+ </div></div>
+ <div class="band panel"><div class="wrap">
+  <h2>Our committee</h2><p class="note">Optional section. The board can decide whether to show names and photos.</p>
+  <div class="grid g3" id="committee"></div>
+ </div></div>
+</section>
+
+<!-- FOREST -->
+<section data-page="forest" id="forest">
+ <div class="band pagehead"><div class="wrap"><h1>The Forest Area</h1><p>The land we are restoring, and what lives there.</p></div></div>
+ <div class="band"><div class="wrap grid split">
+  <div>
+   <div class="fig" id="map"><svg id="mapsvg" viewBox="0 0 800 560" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Placeholder map of the restoration area"></svg></div>
+   <p class="note" style="margin-top:8px"><b>Map placeholder.</b> This sketch will be replaced with the real boundary map, either an image or an embedded online map.</p>
+  </div>
+  <div>
+   <h2>Where we work</h2>
+   <p class="ph">A description of the area: where it is, how big, who owns the land, and how people can visit or access it.</p>
+   <div class="facts">
+    <div class="fact"><b class="ph">— ha</b><span>Area under restoration</span></div>
+    <div class="fact"><b class="ph">—</b><span>Traps in place</span></div>
+    <div class="fact"><b class="ph">—</b><span>Volunteers</span></div>
+   </div>
+   <h3>Who lives here</h3>
+   <ul class="ph"><li>Kōkako (the species we hope to bring back)</li><li>Kererū, tūī and pīwakawaka</li><li>Ruru (morepork)</li><li>Tawa, taraire, kauri and ponga</li></ul>
+   <p class="note">Species list is a guess to be confirmed.</p>
+  </div>
+ </div></div>
+</section>
+
+<!-- SUPPORT US (single section, modelled on the board's preferred layout) -->
+<section data-page="support" id="support">
+ <div class="band pagehead"><div class="wrap"><h1>Support us</h1><p>Kōkako Dreaming runs on volunteers, members, partners and sponsors. Here is how you can help.</p></div></div>
+
+ <div class="band"><div class="wrap">
+  <h2>Thank you to our partners, sponsors and supporters</h2>
+  <div class="grid g3" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,170px),1fr))">
+   <div class="phbox"><span class="tag">Placeholder</span><br>Council logo</div><div class="phbox"><span class="tag">Placeholder</span><br>Trust or funder logo</div><div class="phbox"><span class="tag">Placeholder</span><br>Local business logo</div><div class="phbox"><span class="tag">Placeholder</span><br>Landowner or partner</div>
+  </div>
+ </div></div>
+
+ <div class="band panel" id="membership"><div class="wrap grid split">
+  <div>
+   <h2>Become a member</h2>
+   <ul class="ph"><li>Support practical restoration of the forest</li><li>Receive our newsletter and event invitations</li><li>Vote at the annual general meeting</li><li>Join a community of people who care about native birds</li></ul>
+   <div class="scroll"><table>
+    <thead><tr><th>Type</th><th>Who it suits</th><th>Per year</th></tr></thead>
+    <tbody id="tiers"></tbody>
+   </table></div>
+   <p class="note">Types and prices are placeholders. Membership runs <span class="ph">1 July to 30 June</span>.</p>
+   <h3 style="margin-top:24px">How to join</h3>
+   <ol class="steps">
+    <li><b>Fill in the form</b><br>Tell us who you are and which membership suits you.</li>
+    <li><b>Pay your subscription</b><br>By internet banking to <span class="ph">00-0000-0000000-00</span>, with your name as the reference.</li>
+    <li><b>Welcome aboard</b><br>We'll confirm by email and add you to the newsletter.</li>
+   </ol>
+  </div>
+  <div class="card">
+   <h3>Membership form</h3>
+   <form id="memForm" novalidate>
+    <label class="f">Membership type<select id="m-type"></select></label>
+    <div class="row"><label class="f">First name<input id="m-first" autocomplete="given-name" required></label><label class="f">Last name<input id="m-last" autocomplete="family-name" required></label></div>
+    <label class="f">Email<input id="m-email" type="email" autocomplete="email" required></label>
+    <label class="f">Phone<input id="m-phone" type="tel" autocomplete="tel"></label>
+    <label class="f">Postal address<input id="m-addr" autocomplete="street-address"></label>
+    <label class="chk"><input type="checkbox" id="m-vol"> I'm also interested in volunteering</label>
+    <label class="chk"><input type="checkbox" id="m-news"> Send me the newsletter</label>
+    <button class="btn" type="submit" style="margin-top:10px">Send membership form</button>
+    <div class="ok" id="memOk" hidden></div>
+   </form>
+  </div>
+ </div></div>
+
+ <div class="band" id="volunteers"><div class="wrap">
+  <h2>Volunteer</h2>
+  <p>Give a few hours a month and see the forest change. No experience needed: new volunteers are paired with an experienced member, and we provide gloves, tools and training.</p>
+  <div class="grid g3" id="roles" style="margin-top:12px"></div>
+  <div class="grid split" style="margin-top:28px">
+   <p class="ph">Health and safety: everyone signs in and out, and we follow our safety plan for working in the bush. Under-16s are welcome with a parent or caregiver. Bring sturdy boots, a raincoat, water and snacks.</p>
+   <div class="card panel"><h3>Register your interest</h3>
+    <form id="volForm" novalidate>
+     <label class="f">Name<input id="v-name" autocomplete="name"></label>
+     <label class="f">Email<input id="v-email" type="email" autocomplete="email"></label>
+     <label class="f">I'd like to help with<select id="v-role"></select></label>
+     <button class="btn" type="submit">Register interest</button>
+     <div class="ok" id="volOk" hidden></div>
+    </form></div>
+  </div>
+ </div></div>
+
+ <div class="band green" id="donate"><div class="wrap">
+  <h2>Donate</h2>
+  <p>Every dollar goes into traps, plants and monitoring.</p>
+  <div class="grid g3" id="gifts" style="margin-top:12px"></div>
+  <p style="margin-top:12px;font-size:15px">Amounts are illustrative placeholders, to be replaced with real costs.</p>
+  <div class="btns" style="margin-top:16px"><a class="btn" href="#donate">Donate on Givealittle</a><span class="ph" style="align-self:center">Link to come</span></div>
+  <p style="margin-top:16px">Or by internet banking: <b class="ph">Kōkako Dreaming, 00-0000-0000000-00</b>, reference <span class="ph">DONATE + your name</span>.</p>
+  <p class="ph">If Kōkako Dreaming is a registered charity, donations over $5 qualify for a tax credit. Email us for a receipt.</p>
+ </div></div>
+
+ <div class="band" id="sponsorship"><div class="wrap grid g2">
+  <div><h2>Sponsorship</h2>
+   <p class="ph">Local businesses can sponsor a trap line, a planting day or a piece of equipment, or give products and services. Sponsors are thanked on this site, in our newsletter and on signage.</p>
+   <a class="btn" href="#contact">Talk to us about sponsorship</a></div>
+  <div class="card panel"><h2>Sign up to our newsletter</h2>
+   <p>News from the forest a few times a year. Unsubscribe any time.</p>
+   <form id="newsForm" novalidate><label class="f">Email<input id="n-email" type="email" autocomplete="email"></label><button class="btn" type="submit">Sign up</button><div class="ok" id="newsOk" hidden></div></form></div>
+ </div></div>
+</section>
+
+<!-- RESOURCES -->
+<section data-page="resources" id="resources">
+ <div class="band pagehead"><div class="wrap"><h1>Resources</h1><p>Guides, documents and useful links for members and volunteers.</p></div></div>
+ <div class="band"><div class="wrap grid split">
+  <div><h2>Our documents</h2><div id="docs"></div><p class="note" style="margin-top:10px">Document titles are placeholders; files will be linked when ready.</p></div>
+  <div class="card panel"><h3>Useful links</h3>
+   <ul class="links">
+    <li><a href="https://www.doc.govt.nz/">Department of Conservation</a><br><span class="note">Species information and pest control guidance</span></li>
+    <li><a href="https://predatorfreenz.org/">Predator Free NZ Trust</a><br><span class="note">Backyard trapping tips and resources</span></li>
+    <li><a href="https://trap.nz/">Trap.NZ</a><br><span class="note">Recording trap catches</span></li>
+   </ul></div>
+ </div></div>
+</section>
+
+<!-- GALLERY -->
+<section data-page="gallery" id="gallery">
+ <div class="band pagehead"><div class="wrap"><h1>Gallery</h1><p>Moments from the forest and our working bees.</p></div></div>
+ <div class="band"><div class="wrap"><p class="note">All tiles below are photo placeholders.</p><div class="gal" id="gal"></div></div></div>
+</section>
+
+<!-- EVENTS -->
+<section data-page="events" id="events">
+ <div class="band pagehead"><div class="wrap"><h1>Events</h1><p>Working bees, planting days and get-togethers. Everyone is welcome.</p></div></div>
+ <div class="band"><div class="wrap grid split">
+  <div><span class="tag">Sample events</span><div id="evAll"></div></div>
+  <div class="card panel"><h3>Stay in the loop</h3><p>Members get event invitations by email. You can also follow us on <span class="ph">Facebook</span>.</p><a class="btn" href="#membership">Join to get updates</a></div>
+ </div></div>
+</section>
+
+<!-- CONTACT -->
+<section data-page="contact" id="contact">
+ <div class="band pagehead"><div class="wrap"><h1>Contact us</h1><p>Questions, sponsorship ideas or want to visit? Get in touch.</p></div></div>
+ <div class="band"><div class="wrap grid split">
+  <div class="card"><h2>Send us a message</h2>
+   <form id="conForm" novalidate>
+    <div class="row"><label class="f">Name<input id="c-name" autocomplete="name"></label><label class="f">Email<input id="c-email" type="email" autocomplete="email"></label></div>
+    <label class="f">Subject<select id="c-subj"><option>General question</option><option>Membership</option><option>Volunteering</option><option>Sponsorship or donation</option><option>Visiting the forest</option></select></label>
+    <label class="f">Message<textarea id="c-msg" rows="5"></textarea></label>
+    <button class="btn" type="submit">Send message</button>
+    <div class="ok" id="conOk" hidden></div>
+   </form></div>
+  <div>
+   <h3>Email</h3><p class="ph">hello@kokakodreaming.org.nz</p>
+   <h3>Post</h3><p class="ph">PO Box 000, Town 0000</p>
+   <h3>Social</h3><p class="ph">Facebook: Kōkako Dreaming</p>
+   <h3>Committee contacts</h3><p class="ph">Chair: Name, 021 000 0000</p>
+  </div>
+ </div></div>
+</section>
+</main>
+
+<footer class="band"><div class="wrap">
+ <div class="fgrid">
+  <div><div class="brand" style="color:#fff"><span class="logo">LOGO</span>Kōkako Dreaming</div>
+   <p style="margin-top:12px">Restoring native bush so kōkako can sing here again.</p>
+   <p class="ph">Acknowledgement of mana whenua, wording to be agreed with local iwi.</p></div>
+  <div><h3>Explore</h3><ul><li><a href="#about">About us</a></li><li><a href="#forest">The Forest Area</a></li><li><a href="#gallery">Gallery</a></li><li><a href="#events">Events</a></li></ul></div>
+  <div><h3>Support us</h3><ul><li><a href="#membership">Membership</a></li><li><a href="#volunteers">Volunteers</a></li><li><a href="#donate">Donate</a></li><li><a href="#sponsorship">Sponsorship</a></li><li><a href="#resources">Resources</a></li></ul></div>
+  <div><h3>Contact</h3><ul><li><a href="#contact">Contact form</a></li><li class="ph">hello@kokakodreaming.org.nz</li></ul></div>
+ </div>
+ <div class="small">© 2026 Kōkako Dreaming <span class="ph">Charity no. CC00000</span></div>
+</div></footer>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const pages=[...document.querySelectorAll('[data-page]')];
+const tabs=[...document.querySelectorAll('nav a')];
+const spy=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){const id=e.target.id;tabs.forEach(a=>{const on=a.getAttribute('href')==='#'+id;if(on){a.setAttribute('aria-current','true');const n=a.closest('nav');if(n.scrollWidth>n.clientWidth)n.scrollLeft=a.offsetLeft-24}else a.removeAttribute('aria-current')})}})},{rootMargin:'-30% 0px -65% 0px'});
+pages.forEach(p=>spy.observe(p));
+
+/* phone menu */
+const hdr=$('header'),mb=$('.menu-btn'),narrow=matchMedia('(max-width:760px)');
+const setMenu=open=>{hdr.classList.toggle('open',open);mb.setAttribute('aria-expanded',open)};
+mb.onclick=()=>setMenu(!hdr.classList.contains('open'));
+tabs.forEach(a=>a.addEventListener('click',()=>setMenu(false)));
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&hdr.classList.contains('open')){setMenu(false);mb.focus()}});
+document.addEventListener('click',e=>{if(!hdr.contains(e.target))setMenu(false)});
+narrow.addEventListener('change',()=>setMenu(false));
+
+const hp=$('#hideph');
+try{if(localStorage.getItem('kd-clean')==='1'){hp.checked=true;document.body.classList.add('clean')}}catch(e){}
+hp.onchange=()=>{document.body.classList.toggle('clean',hp.checked);try{localStorage.setItem('kd-clean',hp.checked?'1':'0')}catch(e){}};
+
+/* hero trees */
+let seed=7;const rnd=()=>(seed=seed*16807%2147483647)/2147483647;
+const stamp=(id,sym,n,y0,y1,s0,s1)=>{let o='';for(let i=0;i<n;i++){const x=i*(1200/n)+rnd()*60-30,y=y0+rnd()*(y1-y0),s=s0+rnd()*(s1-s0);o+=`<use href="#${sym}" x="${x-60*s}" y="${y-200*s}" width="${120*s}" height="${200*s}"/>`}$(id).innerHTML=o};
+stamp('#midtrees','tree',16,380,420,.55,.8);
+stamp('#neartrees','tree',11,455,490,.8,1.1);
+stamp('#ferns','fern',9,590,620,1.1,1.6);
+
+/* data */
+const events=[
+ {d:'14',m:'Feb',y:'2027',t:'Trap line working bee',w:'Sat 14 Feb, 9am to 12pm',p:'Meet at the main gate',x:'Learn to check and reset traps with an experienced volunteer.'},
+ {d:'7',m:'Mar',y:'2027',t:'Annual general meeting',w:'Sun 7 Mar, 2pm',p:'Local community hall',x:'Hear about the year, elect the committee and share afternoon tea.'},
+ {d:'5',m:'Jun',y:'2027',t:'Winter planting day',w:'Sat 5 Jun, 9am to 1pm',p:'Northern gully',x:'Help plant native seedlings. Spades and gloves provided.'},
+ {d:'20',m:'Jun',y:'2027',t:'Matariki dawn chorus walk',w:'Sun 20 Jun, 6:30am',p:'Meet at the main gate',x:'A guided walk to listen for birds as the forest wakes.'}];
+const evHTML=e=>`<div class="ev"><div class="d"><b>${e.d}</b><span>${e.m} ${e.y}</span></div><div><h3>${e.t}</h3><div class="meta">${e.w} · ${e.p}</div><p style="margin:0">${e.x}</p></div></div>`;
+$('#evAll').innerHTML=events.map(evHTML).join('');
+
+$('#committee').innerHTML=['Chair','Secretary','Treasurer','Trapping coordinator','Volunteer coordinator','Committee member'].map(r=>`<div class="card person"><div class="av">?</div><div><b class="ph">Name to come</b><div class="note">${r}</div></div></div>`).join('');
+
+const tiers=[['Individual','One adult','$20'],['Family','Everyone in one household','$35'],['Student or senior','Students and over-65s','$10'],['Business supporter','Local businesses','$100'],['Life member','A one-off gift for life','$250']];
+$('#tiers').innerHTML=tiers.map(t=>`<tr><td><b>${t[0]}</b></td><td>${t[1]}</td><td class="num ph">${t[2]}</td></tr>`).join('');
+$('#m-type').innerHTML=tiers.map(t=>`<option>${t[0]} (${t[2]})</option>`).join('');
+
+const ic={
+ trap:'<rect x="6" y="18" width="40" height="22" rx="3" fill="none" stroke="currentColor" stroke-width="3"/><path d="M6 24h40M18 18v-6h16v6" fill="none" stroke="currentColor" stroke-width="3"/>',
+ plant:'<path d="M26 46V24M26 30c-10 0-16-6-16-14 10 0 16 6 16 14zM26 26c0-9 6-15 16-15 0 9-6 15-16 15z" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/>',
+ weed:'<path d="M10 44l14-14M18 36l6 6M30 8l14 14-10 10-14-14z" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/>',
+ bird:'<path d="M8 34c6-14 18-20 30-16l8-4-4 9c-2 12-14 18-26 16l-8 4z" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/><circle cx="36" cy="22" r="2" fill="currentColor"/>',
+ desk:'<rect x="8" y="10" width="36" height="24" rx="2" fill="none" stroke="currentColor" stroke-width="3"/><path d="M18 44h16M26 34v10" stroke="currentColor" stroke-width="3"/>',
+ cup:'<path d="M10 16h28v14a12 12 0 0 1-12 12h-4a12 12 0 0 1-12-12zM38 20h4a5 5 0 0 1 0 10h-4" fill="none" stroke="currentColor" stroke-width="3"/>'};
+const icon=k=>`<svg class="icon" viewBox="0 0 52 52" style="color:var(--bush2)">${ic[k]}</svg>`;
+const roles=[['trap','Trap checking','Walk a trap line once a fortnight, rebait and record catches.'],['plant','Planting days','Join our winter planting crews.'],['weed','Weed control','Help clear pest plants that smother the bush.'],['bird','Monitoring','Bird counts, chew cards and tracking tunnels.'],['desk','Behind the scenes','Newsletter, social media, grants and admin.'],['cup','Events and catering','Help host working bees and community days.']];
+$('#roles').innerHTML=roles.map(r=>`<div class="card">${icon(r[0])}<h3>${r[1]}</h3><p class="ph" style="margin:0">${r[2]}</p></div>`).join('');
+$('#v-role').innerHTML=roles.map(r=>`<option>${r[1]}</option>`).join('')+'<option>Not sure yet</option>';
+
+const gifts=[['$25','plant','Plants and guards for five native seedlings'],['$60','trap','Bait and lures for a trap line for a year'],['$150','trap','A new predator trap and its tunnel'],['$500','bird','A season of bird and pest monitoring']];
+$('#gifts').innerHTML=gifts.map(g=>`<div class="card">${icon(g[1])}<b class="ph" style="font-size:32px;font-weight:800">${g[0]}</b><p style="margin:6px 0 0">${g[2]}</p></div>`).join('');
+
+const docs=[['PDF','Volunteer handbook','Safety, sign-in and what to bring'],['PDF','Trap checking guide','How to check, clear and rebait each trap type'],['PDF','Restoration plan','Our long-term plan for the forest'],['PDF','Annual report','The year in numbers'],['PDF','Constitution','Our rules as an incorporated society'],['DOC','Membership form (printable)','For people who prefer paper']];
+$('#docs').innerHTML=docs.map(d=>`<div class="res"><span class="ft">${d[0]}</span><div><b class="ph">${d[1]}</b><div class="note">${d[2]}</div></div></div>`).join('');
+
+/* gallery placeholder scenes */
+const caps=['Trap line in the gully','Planting day','Tūī on flax','Volunteers at the gate','Ponga canopy','Dawn over the ridge','Kererū in the tawa','Seedlings in guards','Working bee lunch'];
+const palettes=[['#cfe0ea','#9fbdb0','#4f7f69','#1d4d3b'],['#f6dfae','#b9cfc2','#6f9a86','#2b5a46'],['#dfe6ec','#a9bcc8','#56636e','#2c3a44']];
+$('#gal').innerHTML=caps.map((c,i)=>{seed=i*97+11;const p=palettes[i%3];const y1=50+rnd()*30,y2=100+rnd()*30;
+ return `<figure><div class="ph-img"><svg viewBox="0 0 320 240" preserveAspectRatio="xMidYMax slice"><rect width="320" height="240" fill="${p[0]}"/><path d="M0 ${y1+60} C80 ${y1} 180 ${y1+70} 320 ${y1+20} V240 H0Z" fill="${p[1]}"/><path d="M0 ${y2+70} C100 ${y2+20} 200 ${y2+80} 320 ${y2+40} V240 H0Z" fill="${p[2]}"/><path d="M0 210 C120 190 220 220 320 200 V240 H0Z" fill="${p[3]}"/><g fill="none" stroke="#fff" stroke-width="3" opacity=".85"><rect x="134" y="94" width="52" height="40" rx="5"/><circle cx="160" cy="114" r="11"/></g></svg></div><figcaption>${c}</figcaption></figure>`}).join('');
+
+/* map placeholder */
+const m=$('#mapsvg');
+let contours='';for(let k=0;k<6;k++){const r=40+k*38;contours+=`<ellipse cx="${430+k*6}" cy="${280-k*4}" rx="${r*1.5}" ry="${r}" fill="none" stroke="var(--line)" stroke-width="2"/>`}
+m.innerHTML=`<rect width="800" height="560" fill="var(--panel)"/>${contours}
+<path d="M0 420 C140 400 220 470 360 440 C500 410 600 480 800 450" fill="none" stroke="var(--wattle)" stroke-width="6" opacity=".5"/>
+<path d="M60 560 C120 470 160 380 260 330 C330 296 360 220 420 170" fill="none" stroke="var(--slate)" stroke-width="3" stroke-dasharray="2 8" stroke-linecap="round"/>
+<path d="M230 150 L520 90 L640 200 L610 380 L420 430 L250 370 Z" fill="color-mix(in srgb,var(--bush2) 22%,transparent)" stroke="var(--bush2)" stroke-width="4" stroke-dasharray="14 8"/>
+<g fill="var(--bush2)">${[[300,200],[360,250],[420,210],[470,290],[530,180],[560,300],[340,330],[440,370]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="7"/>`).join('')}</g>
+<text x="430" y="270" text-anchor="middle" font-size="22" font-weight="800" fill="var(--ink)" style="paint-order:stroke;stroke:var(--panel);stroke-width:5px">Restoration area</text>
+<text x="40" y="44" font-size="16" fill="var(--muted)" style="paint-order:stroke;stroke:var(--panel);stroke-width:4px">Placeholder sketch, not to scale</text>
+<g transform="translate(730 60)"><path d="M0 -26 L9 6 L0 0 L-9 6Z" fill="var(--ink)"/><text y="26" text-anchor="middle" font-size="16" font-weight="700" fill="var(--ink)">N</text></g>
+<g font-size="15" fill="var(--ink)" style="paint-order:stroke;stroke:var(--panel);stroke-width:4px"><circle cx="50" cy="490" r="6" fill="var(--bush2)" stroke="none"/><text x="64" y="495">Trap site</text><line x1="160" y1="490" x2="196" y2="490" stroke="var(--slate)" stroke-width="3" stroke-dasharray="2 6"/><text x="204" y="495">Walking track</text><line x1="320" y1="490" x2="356" y2="490" stroke="var(--wattle)" stroke-width="6" opacity=".5"/><text x="364" y="495">Stream</text></g>`;
+
+/* forms */
+const hook=(f,ok,msg)=>$(f).addEventListener('submit',e=>{e.preventDefault();$(ok).hidden=false;$(ok).textContent=msg()});
+hook('#memForm','#memOk',()=>`Thanks ${$('#m-first').value||'there'}. In this draft the form isn't connected yet, so nothing was sent. On the live site it will email the membership secretary.`);
+hook('#volForm','#volOk',()=>`Thanks ${$('#v-name').value||'there'}. This draft form isn't connected yet, so nothing was sent.`);
+hook('#newsForm','#newsOk',()=>`Thanks. This draft form isn't connected yet, so nothing was sent.`);
+hook('#conForm','#conOk',()=>`Thanks ${$('#c-name').value||'there'}. This draft form isn't connected yet, so nothing was sent.`);
+
+}
+</script>
+</body>
+</html>
