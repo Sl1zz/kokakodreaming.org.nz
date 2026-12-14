@@ -16,8 +16,16 @@ The live site is everything in the `docs/` folder. It is plain HTML, so there is
 | `docs/404.html` | "Page not found" |
 | `docs/css/site.css` | All styling, shared by every page |
 | `docs/js/site.js` | Menu, forms, and the lists for events, committee, volunteer roles, donation amounts, documents and gallery captions |
+| `docs/js/motion.js` | Scroll animations and smooth scrolling (optional polish: the site works without it) |
 
 `kokako-dreaming.html` in the main folder is the earlier one-page draft, kept for reference.
+
+## Look and motion
+The design follows Meng To's `build-awwwards-quality-sites` skill (saved in `.claude/skills/`). The design direction is written at the top of `docs/css/site.css`.
+- Fonts: Fraunces (headings) and Alegreya Sans (text), from Google Fonts.
+- Motion: GSAP with ScrollTrigger, and Lenis for smooth scrolling, loaded from the jsDelivr CDN at the bottom of each page. Visitors who turn on "reduce motion" on their device get no animation, and if the libraries can't load, the pages still show everything.
+- Icons: the Solar set from Iconify, stored inside `site.js` and the home page.
+- To animate a new heading word by word, nothing is needed: every `<h2>` in `<main>` and every page title animates. Words in an `<em>` stay italic.
 
 ## Common edits
 - **Add or change an event:** edit the `events` list at the top of `docs/js/site.js`. Dates are `YYYY-MM-DD`; past events disappear by themselves, and the next three show on the home page.

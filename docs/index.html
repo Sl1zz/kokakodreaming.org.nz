@@ -9,10 +9,11 @@
 <meta property="og:site_name" content="Kōkako Dreaming">
 <meta property="og:title" content="Kōkako Dreaming">
 <meta property="og:description" content="Kōkako Dreaming is a community project restoring native bush so that kōkako and other taonga species can thrive again. Join, volunteer or donate.">
+<meta name="theme-color" content="#0b1712">
 <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Alegreya+Sans:ital,wght@0,400;0,500;0,700;0,800;1,400&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Alegreya+Sans:ital,wght@0,400;0,500;0,700;0,800;1,400&family=Fraunces:ital,opsz,wght@0,9..144,300..600;1,9..144,300..600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/site.css">
 </head>
 <body>
@@ -35,45 +36,124 @@
 </div></header>
 
 <main id="main">
- <div class="hero band">
+
+ <!-- 1. Hero: the forest before dawn -->
+ <section class="hero band" aria-labelledby="hero-title">
   <picture class="photo">
    <source type="image/webp" srcset="images/hero/kokako-800.webp 800w, images/hero/kokako-1280.webp 1280w, images/hero/kokako-1920.webp 1920w, images/hero/kokako-2560.webp 2560w" sizes="100vw">
    <img src="images/hero/kokako-1920.jpg" srcset="images/hero/kokako-800.jpg 800w, images/hero/kokako-1280.jpg 1280w, images/hero/kokako-1920.jpg 1920w, images/hero/kokako-2560.jpg 2560w" sizes="100vw" width="2560" height="1707" alt="A North Island kōkako, slate grey with a blue wattle, perched among green forest leaves" fetchpriority="high">
   </picture>
+  <div class="shade" aria-hidden="true"></div>
+  <div class="wrap copy">
+   <p class="eyebrow" data-intro>Community bush restoration</p>
+   <h1 id="hero-title" data-split>Bringing the <em>dawn chorus</em> home</h1>
+   <p class="lede" data-intro><span class="ph">Kōkako Dreaming is a community project restoring native bush so that kōkako and other taonga species can thrive here again.</span></p>
+   <div class="btns" data-intro>
+    <a class="btn light" href="support.html#membership">Become a member <svg class="ar" viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M6 18L18 6M18 15V6H9"/></svg></a>
+    <a class="btn ghost" href="support.html#volunteers">Volunteer with us</a>
+   </div>
+  </div>
   <p class="credit">Photo: <a href="https://commons.wikimedia.org/wiki/File:Callaeas_wilsoni,_Tiritiri_Matangi_Island_1.jpg">North Island kōkako, Tiritiri Matangi</a> by Duncan from Wellington, NZ, <a href="https://creativecommons.org/licenses/by-sa/2.0/">CC BY-SA 2.0</a>, resized</p>
-  <div class="wrap copy"><div class="lede">
-   <h1>Bringing the dawn chorus home</h1>
-   <p class="ph">Kōkako Dreaming is a community project restoring native bush so that kōkako and other taonga species can thrive here again.</p>
-   <div class="btns"><a class="btn" href="support.html#membership">Become a member</a><a class="btn alt" href="support.html#volunteers">Volunteer with us</a></div>
-  </div></div>
- </div>
+  <span class="cue" aria-hidden="true"></span>
+ </section>
 
- <div class="band"><div class="wrap grid split">
-  <div><span class="tag">Placeholder: short welcome</span><h2>What we do</h2>
-   <p class="ph">We control predators, plant and release native seedlings, keep weeds in check and monitor how the forest responds. Everything is done by local volunteers working alongside landowners and partners.</p>
-   <p class="ph">Our long-term dream is to hear kōkako singing in this forest again.</p>
-   <a href="about.html">Read about our vision →</a></div>
-  <div class="grid" style="gap:14px">
-   <div class="card"><h3>Predator control</h3><p class="ph" style="margin:0">Trap lines for rats, stoats and possums, checked by volunteers.</p></div>
-   <div class="card"><h3>Planting and weeding</h3><p class="ph" style="margin:0">Planting days and weed control to help the bush recover.</p></div>
-   <div class="card"><h3>Monitoring</h3><p class="ph" style="margin:0">Bird counts and tracking tunnels show us what is working.</p></div>
+ <!-- 2. Manifesto: words light up as you scroll -->
+ <section class="manifesto band" aria-label="Our dream">
+  <div class="wrap">
+   <p class="eyebrow">Our dream</p>
+   <p class="say ph" data-scrub>Our long-term dream is to hear kōkako singing in this forest again.</p>
+   <div class="after"><a class="textlink" href="about.html" style="color:#fff"><span>Read about our vision</span> <svg class="ar" viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M6 18L18 6M18 15V6H9"/></svg></a></div>
   </div>
- </div></div>
+ </section>
 
- <div class="band green"><div class="wrap">
-  <h2>Three ways to help</h2>
-  <div class="grid g3" style="margin-top:20px">
-   <div><h3>Join as a member</h3><p>Members keep the project going and have a say in its direction.</p><a class="btn" href="support.html#membership">Membership</a></div>
-   <div><h3>Lend a hand</h3><p>Check traps, plant trees or help behind the scenes. No experience needed.</p><a class="btn" href="support.html#volunteers">Volunteer</a></div>
-   <div><h3>Sponsor or donate</h3><p>Fund traps, plants and monitoring gear, or sponsor a trap line as a business.</p><a class="btn" href="support.html#donate">Donate or sponsor</a></div>
+ <!-- 3. What we do -->
+ <section class="work band" aria-labelledby="work-title">
+  <div class="wrap">
+   <div class="intro">
+    <div><p class="eyebrow">What we do</p><h2 id="work-title">Small, steady work that lets the bush recover</h2></div>
+    <p class="ph">We control predators, plant and release native seedlings, keep weeds in check and monitor how the forest responds. Everything is done by local volunteers working alongside landowners and partners.</p>
+   </div>
+   <div class="rows">
+    <article class="wrow">
+     <span class="n" aria-hidden="true">01</span>
+     <div><h3>Predator control</h3><p class="ph">Trap lines for rats, stoats and possums, checked by volunteers.</p></div>
+     <figure><span class="pic"><picture><source type="image/webp" srcset="images/gallery/trap-480.webp 480w, images/gallery/trap-800.webp 800w" sizes="(max-width:860px) 100vw, 46vw"><img src="images/gallery/trap-800.jpg" srcset="images/gallery/trap-480.jpg 480w, images/gallery/trap-800.jpg 800w" sizes="(max-width:860px) 100vw, 46vw" width="800" height="600" alt="A wooden DOC 200 trap box with a wire mesh end, set beside a gravel track" loading="lazy" decoding="async" data-drift></picture></span>
+      <figcaption>Photo: <a href="https://commons.wikimedia.org/wiki/File:Brook_Waim%C4%81rama_MRD_11.jpg">Mike Dickison</a>, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></figcaption></figure>
+    </article>
+    <article class="wrow">
+     <span class="n" aria-hidden="true">02</span>
+     <div><h3>Planting and weeding</h3><p class="ph">Planting days and weed control to help the bush recover.</p></div>
+     <figure><span class="pic"><picture><source type="image/webp" srcset="images/gallery/ponga-480.webp 480w, images/gallery/ponga-800.webp 800w" sizes="(max-width:860px) 100vw, 46vw"><img src="images/gallery/ponga-800.jpg" srcset="images/gallery/ponga-480.jpg 480w, images/gallery/ponga-800.jpg 800w" sizes="(max-width:860px) 100vw, 46vw" width="800" height="600" alt="The curled tip of a young silver fern frond" loading="lazy" decoding="async" data-drift></picture></span>
+      <figcaption>Photo: <a href="https://commons.wikimedia.org/wiki/File:Cyathea_dealbata_(silver_fern_or_ponga)_frond.jpg">Steve Evans</a>, <a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a></figcaption></figure>
+    </article>
+    <article class="wrow">
+     <span class="n" aria-hidden="true">03</span>
+     <div><h3>Monitoring</h3><p class="ph">Bird counts and tracking tunnels show us what is working.</p></div>
+     <figure><span class="pic"><picture><source type="image/webp" srcset="images/gallery/tui-480.webp 480w, images/gallery/tui-800.webp 800w" sizes="(max-width:860px) 100vw, 46vw"><img src="images/gallery/tui-800.jpg" srcset="images/gallery/tui-480.jpg 480w, images/gallery/tui-800.jpg 800w" sizes="(max-width:860px) 100vw, 46vw" width="800" height="600" alt="A tūī with its white throat tufts perched on a flax flower stalk" loading="lazy" decoding="async" data-drift></picture></span>
+      <figcaption>Photo: <a href="https://commons.wikimedia.org/wiki/File:The_Tui.NZ_(15057168499).jpg">Bernard Spragg</a>, <a href="https://creativecommons.org/publicdomain/zero/1.0/">CC0</a></figcaption></figure>
+    </article>
+   </div>
   </div>
- </div></div>
+ </section>
 
+ <!-- 4. Walk through the forest: sideways photo strip -->
+ <section class="strip" aria-labelledby="strip-title">
+  <div class="head">
+   <div><p class="eyebrow">From the forest</p><h2 id="strip-title">Who we are making room for</h2></div>
+   <a class="textlink" href="gallery.html"><span>See the gallery</span> <svg class="ar" viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M6 18L18 6M18 15V6H9"/></svg></a>
+  </div>
+  <div class="track" role="region" tabindex="0" aria-label="Photos from the forest, scroll sideways for more">
+   <figure><span class="pic"><picture><source type="image/webp" srcset="images/gallery/kereru-480.webp 480w, images/gallery/kereru-800.webp 800w" sizes="(max-width:900px) 80vw, 30vw"><img src="images/gallery/kereru-800.jpg" srcset="images/gallery/kereru-480.jpg 480w, images/gallery/kereru-800.jpg 800w" sizes="(max-width:900px) 80vw, 30vw" width="800" height="600" alt="A kererū, green and white, perched on a mossy kahikatea branch" loading="lazy" decoding="async"></picture></span>
+    <figcaption><b>Kererū</b>Photo: <a href="https://commons.wikimedia.org/wiki/File:Kereru_on_a_kahikatea_branch,_Murphy%27s_Bush.jpg">Jacqui Geux</a>, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></figcaption></figure>
+   <figure><span class="pic"><picture><source type="image/webp" srcset="images/gallery/bush-480.webp 480w, images/gallery/bush-800.webp 800w" sizes="(max-width:900px) 70vw, 24vw"><img src="images/gallery/bush-800.jpg" srcset="images/gallery/bush-480.jpg 480w, images/gallery/bush-800.jpg 800w" sizes="(max-width:900px) 70vw, 24vw" width="800" height="600" alt="A river running through a valley of dense native forest and tree ferns" loading="lazy" decoding="async"></picture></span>
+    <figcaption><b>Dense native bush</b>Photo: <a href="https://commons.wikimedia.org/wiki/File:View_from_Kaituna_Track_across_dense_native_bush_and_tree_ferns.jpg">Pseudopanax</a>, public domain</figcaption></figure>
+   <figure><span class="pic"><picture><source type="image/webp" srcset="images/gallery/piwakawaka-480.webp 480w, images/gallery/piwakawaka-800.webp 800w" sizes="(max-width:900px) 80vw, 30vw"><img src="images/gallery/piwakawaka-800.jpg" srcset="images/gallery/piwakawaka-480.jpg 480w, images/gallery/piwakawaka-800.jpg 800w" sizes="(max-width:900px) 80vw, 30vw" width="800" height="600" alt="A pīwakawaka with its tail fanned, perched on a branch" loading="lazy" decoding="async"></picture></span>
+    <figcaption><b>Pīwakawaka</b>Photo: <a href="https://commons.wikimedia.org/wiki/File:Fantail._(Rhipidura_fuliginosa)_(27153400250).jpg">Bernard Spragg</a>, <a href="https://creativecommons.org/publicdomain/zero/1.0/">CC0</a></figcaption></figure>
+   <figure><span class="pic"><picture><source type="image/webp" srcset="images/gallery/ruru-480.webp 480w, images/gallery/ruru-800.webp 800w" sizes="(max-width:900px) 80vw, 30vw"><img src="images/gallery/ruru-800.jpg" srcset="images/gallery/ruru-480.jpg 480w, images/gallery/ruru-800.jpg 800w" sizes="(max-width:900px) 80vw, 30vw" width="800" height="600" alt="A ruru, a small brown owl, sitting among leafy branches" loading="lazy" decoding="async"></picture></span>
+    <figcaption><b>Ruru</b>Photo: <a href="https://commons.wikimedia.org/wiki/File:Morepork_0A2A2534.jpg">JJ Harrison</a>, <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a></figcaption></figure>
+   <figure><span class="pic"><picture><source type="image/webp" srcset="images/gallery/kauri-480.webp 480w, images/gallery/kauri-800.webp 800w" sizes="(max-width:900px) 70vw, 24vw"><img src="images/gallery/kauri-800.jpg" srcset="images/gallery/kauri-480.jpg 480w, images/gallery/kauri-800.jpg 800w" sizes="(max-width:900px) 70vw, 24vw" width="800" height="600" alt="Tall kauri trunks rising through a native forest" loading="lazy" decoding="async"></picture></span>
+    <figcaption><b>Kauri forest</b>Photo: <a href="https://commons.wikimedia.org/wiki/File:Waipoua_Forest,_group_of_kauri_trees.jpg">Szilas</a>, public domain</figcaption></figure>
+   <figure><span class="pic"><picture><source type="image/webp" srcset="images/gallery/canopy-480.webp 480w, images/gallery/canopy-800.webp 800w" sizes="(max-width:900px) 80vw, 30vw"><img src="images/gallery/canopy-800.jpg" srcset="images/gallery/canopy-480.jpg 480w, images/gallery/canopy-800.jpg 800w" sizes="(max-width:900px) 80vw, 30vw" width="800" height="600" alt="Native forest canopy lit orange by the setting sun" loading="lazy" decoding="async"></picture></span>
+    <figcaption><b>Bush canopy</b>Photo: <a href="https://commons.wikimedia.org/wiki/File:Bush_canopy_during_sunset_in_Lake_Kaniere_Scenic_Reserve,_West_Coast,_New_Zealand.jpg">Michal Klajban</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></figcaption></figure>
+  </div>
+ </section>
 
- <div class="band"><div class="wrap">
-  <div class="sechead"><h2 style="margin:0">Coming up</h2><a href="events.html">All events →</a></div>
-  <div class="upnext" id="upnext"></div>
- </div></div>
+ <!-- 5. Three ways to help -->
+ <section class="band green" aria-labelledby="help-title">
+  <div class="wrap">
+   <p class="eyebrow">Get involved</p>
+   <h2 id="help-title">Three ways to help</h2>
+   <div class="ways">
+    <div class="way"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.5"><circle cx="9" cy="6" r="4"/><path d="M15 9C16.6569 9 18 7.65685 18 6C18 4.34315 16.6569 3 15 3"/><ellipse cx="9" cy="17" rx="7" ry="4"/><path d="M18 14C19.7542 14.3847 21 15.3589 21 16.5C21 17.5293 19.9863 18.4229 18.5 18.8704"/></g></svg>
+     <h3>Join as a member</h3><p>Members keep the project going and have a say in its direction.</p><a class="btn" href="support.html#membership">Membership</a></div>
+    <div class="way"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.5"><path d="M12 9.00005L16.4317 4.56839M12 14.5L18.6143 7.88579M12 19.5L19.811 11.689"/><path d="M12 22C16.4183 22 20 18.3541 20 13.8567C20 9.39453 17.4467 4.18759 13.4629 2.32555C12.9986 2.10852 12.4993 2 12 2M12 22C7.58172 22 4 18.3541 4 13.8567C4 9.39453 6.55332 4.18759 10.5371 2.32555C11.0014 2.10852 11.5007 2 12 2M12 22V2"/></g></svg>
+     <h3>Lend a hand</h3><p>Check traps, plant trees or help behind the scenes. No experience needed.</p><a class="btn" href="support.html#volunteers">Volunteer</a></div>
+    <div class="way"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M7 4.71476C7 6.19986 8.72593 7.76428 10.1497 8.80219C10.9489 9.38471 11.3484 9.67598 12 9.67598C12.6516 9.67598 13.0512 9.38472 13.8503 8.8022C15.2741 7.7643 17 6.19988 17 4.71475C17 2.03759 14.2499 1.03807 12 3.10615C9.75008 1.03807 7 2.03759 7 4.71476Z"/><path stroke-linecap="round" d="M12.7518 17.5326C13.4312 17.5968 14.0435 17.5829 14.5668 17.5292C14.6038 17.5254 14.6403 17.5214 14.6764 17.5172M14.6764 17.5172C14.6399 17.525 14.6033 17.5292 14.5668 17.5292M14.6764 17.5172C14.7962 17.5033 14.911 17.4874 15.0206 17.4699C15.932 17.3245 16.697 16.8375 17.3974 16.3084L19.2046 14.9433C19.8417 14.462 20.7873 14.4619 21.4245 14.943C21.9982 15.3762 22.1736 16.0894 21.8109 16.6707C21.388 17.3487 20.7921 18.216 20.2199 18.7459C19.6469 19.2766 18.7939 19.7504 18.0975 20.0865C17.326 20.4589 16.4738 20.6734 15.6069 20.8138C13.8488 21.0983 12.0166 21.0549 10.2763 20.6964C9.29253 20.4937 8.27079 20.3884 7.25993 20.3884H5M14.6764 17.5172C14.8222 17.486 14.9669 17.396 15.1028 17.2775C15.746 16.7161 15.7866 15.77 15.2285 15.1431C15.0991 14.9977 14.9475 14.8764 14.7791 14.7759C11.9817 13.1074 7.62942 14.3782 5 16.2429"/><rect width="3" height="8" x="2" y="14" rx="1.5"/></g></svg>
+     <h3>Sponsor or donate</h3><p>Fund traps, plants and monitoring gear, or sponsor a trap line as a business.</p><a class="btn" href="support.html#donate">Donate or sponsor</a></div>
+   </div>
+  </div>
+ </section>
+
+ <!-- 6. Coming up -->
+ <section class="band" aria-labelledby="up-title">
+  <div class="wrap">
+   <div class="sechead"><div><p class="eyebrow">Diary</p><h2 id="up-title">Coming up</h2></div><a class="textlink" href="events.html"><span>All events</span> <svg class="ar" viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M6 18L18 6M18 15V6H9"/></svg></a></div>
+   <div class="upnext" id="upnext"></div>
+  </div>
+ </section>
+
+ <!-- 7. Closing call to action -->
+ <section class="finale band" aria-labelledby="finale-title">
+  <div class="wrap">
+   <p class="eyebrow" style="justify-content:center">Join us</p>
+   <h2 id="finale-title" data-split>Help the forest <em>sing again</em></h2>
+   <p>Every trap checked and every seedling planted brings the dawn chorus a little closer.</p>
+   <div class="btns">
+    <a class="btn light" href="support.html">Ways to support <svg class="ar" viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M6 18L18 6M18 15V6H9"/></svg></a>
+    <a class="btn ghost" href="contact.html">Get in touch</a>
+   </div>
+  </div>
+ </section>
 </main>
 
 <footer class="band"><div class="wrap">
@@ -88,5 +168,9 @@
  <div class="small">© 2026 Kōkako Dreaming <span class="ph">Charity no. CC00000</span></div>
 </div></footer>
 <script src="js/site.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.3.30/dist/lenis.min.js"></script>
+<script src="js/motion.js"></script>
 </body>
 </html>

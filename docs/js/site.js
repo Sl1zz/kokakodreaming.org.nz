@@ -78,29 +78,15 @@ if (hdr && mb) {
  if (cur && n.scrollWidth > n.clientWidth) n.scrollLeft = cur.offsetLeft - 24;
 }
 
-/* ---------- Icons ---------- */
+/* ---------- Icons (Solar icon set via Iconify, https://icon-sets.iconify.design/solar/) ---------- */
 const ic = {
- trap:'<rect x="6" y="18" width="40" height="22" rx="3" fill="none" stroke="currentColor" stroke-width="3"/><path d="M6 24h40M18 18v-6h16v6" fill="none" stroke="currentColor" stroke-width="3"/>',
- plant:'<path d="M26 46V24M26 30c-10 0-16-6-16-14 10 0 16 6 16 14zM26 26c0-9 6-15 16-15 0 9-6 15-16 15z" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/>',
- weed:'<path d="M10 44l14-14M18 36l6 6M30 8l14 14-10 10-14-14z" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/>',
- bird:'<path d="M8 34c6-14 18-20 30-16l8-4-4 9c-2 12-14 18-26 16l-8 4z" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/><circle cx="36" cy="22" r="2" fill="currentColor"/>',
- desk:'<rect x="8" y="10" width="36" height="24" rx="2" fill="none" stroke="currentColor" stroke-width="3"/><path d="M18 44h16M26 34v10" stroke="currentColor" stroke-width="3"/>',
- cup:'<path d="M10 16h28v14a12 12 0 0 1-12 12h-4a12 12 0 0 1-12-12zM38 20h4a5 5 0 0 1 0 10h-4" fill="none" stroke="currentColor" stroke-width="3"/>'};
-const icon = k => `<svg class="icon" viewBox="0 0 52 52" aria-hidden="true" style="color:var(--bush2)">${ic[k]}</svg>`;
-
-/* ---------- Home: hero trees ---------- */
-let seed = 7;
-const rnd = () => (seed = seed * 16807 % 2147483647) / 2147483647;
-const stamp = (id, sym, n, y0, y1, s0, s1) => {
- const el = $(id); if (!el) return;
- let o = '';
- for (let i = 0; i < n; i++) { const x = i * (1200 / n) + rnd() * 60 - 30, y = y0 + rnd() * (y1 - y0), s = s0 + rnd() * (s1 - s0);
-  o += `<use href="#${sym}" x="${x - 60 * s}" y="${y - 200 * s}" width="${120 * s}" height="${200 * s}"/>`; }
- el.innerHTML = o;
-};
-stamp('#midtrees', 'tree', 16, 380, 420, .55, .8);
-stamp('#neartrees', 'tree', 11, 455, 490, .8, 1.1);
-stamp('#ferns', 'fern', 9, 590, 620, 1.1, 1.6);
+ trap:'<g fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.5"><path d="M21 11.9914C21 11.4234 21 10.8996 21 10.4167C21 7.21907 21 5.62028 20.6225 5.08241C20.245 4.54454 18.7417 4.02996 15.7351 3.00079L15.1623 2.80472C13.595 2.26824 12.8114 2 12 2C11.1886 2 10.405 2.26824 8.83772 2.80472L8.26491 3.00079C5.25832 4.02996 3.75503 4.54454 3.37752 5.08241C3 5.62028 3 7.21907 3 10.4167C3 10.8996 3 11.4234 3 11.9914C3 17.6294 7.23896 20.3655 9.89856 21.5273C10.62 21.8424 10.9807 22 12 22C13.0193 22 13.38 21.8424 14.1014 21.5273C16.761 20.3655 21 17.6294 21 11.9914Z"/><path stroke-linejoin="round" d="M9.5 12.4L10.9286 14L14.5 10"/></g>',
+ plant:'<g fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.5"><path d="M12 9.00005L16.4317 4.56839M12 14.5L18.6143 7.88579M12 19.5L19.811 11.689"/><path d="M12 22C16.4183 22 20 18.3541 20 13.8567C20 9.39453 17.4467 4.18759 13.4629 2.32555C12.9986 2.10852 12.4993 2 12 2M12 22C7.58172 22 4 18.3541 4 13.8567C4 9.39453 6.55332 4.18759 10.5371 2.32555C11.0014 2.10852 11.5007 2 12 2M12 22V2"/></g>',
+ weed:'<g fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.5"><path d="M16.4013 20.5L6 2M22 19C22 20.6569 20.6569 22 19 22C17.3431 22 16 20.6569 16 19C16 17.3431 17.3431 16 19 16C20.6569 16 22 17.3431 22 19Z"/><path d="M7.59865 20.5L18 2M2 19C2 20.6569 3.34315 22 5 22C6.65685 22 8 20.6569 8 19C8 17.3431 6.65685 16 5 16C3.34315 16 2 17.3431 2 19Z"/></g>',
+ bird:'<g fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.5"><path d="M7.00007 2H8.73372C9.83829 2 10.0001 2.89543 10.0001 4V20C10.0001 21.1046 9.10464 22 8.00007 22H4.00007C2.8955 22 2.00007 21.1046 2.00007 20C2.00007 20 1.84226 16.9462 2.00007 15C2.35991 10.5619 4.7696 5.22135 5.00007 4C5.23053 2.77865 5.50007 2 7.00007 2Z"/><path d="M17.0002 2H15.2665C14.162 2 14.0002 2.89543 14.0002 4V20C14.0002 21.1046 14.8956 22 16.0002 22H20.0002C21.1047 22 22.0002 21.1046 22.0002 20C22.0002 20 22.158 16.9462 22.0002 15C21.6403 10.5619 19.2306 5.22135 19.0002 4C18.7697 2.77865 18.5002 2 17.0002 2Z"/><path d="M14 15H10"/><path d="M9.99986 19H1.9601M22.0397 19H14.0002"/><path d="M14 9H10"/></g>',
+ desk:'<g fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.5"><path d="M19.6471 15.5357H4.35294M19.6471 15.5357V8C19.6471 6.11438 19.6471 5.17157 19.0613 4.58579C18.4755 4 17.5327 4 15.6471 4H8.35294C6.46732 4 5.52451 4 4.93873 4.58579C4.35294 5.17157 4.35294 6.11438 4.35294 8V15.5357M19.6471 15.5357L21.3911 17.3358C21.4356 17.3818 21.4579 17.4048 21.4787 17.4276C21.7998 17.7802 21.9843 18.2358 21.999 18.7124C22 18.7433 22 18.7753 22 18.8393C22 18.9885 22 19.0631 21.996 19.1261C21.9325 20.1314 21.1314 20.9325 20.1261 20.996C20.0631 21 19.9885 21 19.8393 21H4.16068C4.01148 21 3.93688 21 3.87388 20.996C2.86865 20.9325 2.06749 20.1314 2.00398 19.1261C2 19.0631 2 18.9885 2 18.8393C2 18.7753 2 18.7433 2.00096 18.7124C2.01569 18.2358 2.20022 17.7802 2.52127 17.4276C2.54208 17.4048 2.56438 17.3818 2.60888 17.3358L4.35294 15.5357"/><path d="M9.5 18.5H14.5"/><path stroke-linejoin="round" d="M12 6.75H12.0001"/></g>',
+ cup:'<g fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.5"><path d="M9.61333 22H10.3867C13.0475 22 14.3779 22 15.2429 21.1907C16.1079 20.3815 16.1964 19.054 16.3734 16.3991L16.7156 11.2661C16.8489 9.26687 16.9155 8.26726 16.3227 7.63363C15.7299 7 14.7281 7 12.7245 7H7.27555C5.27191 7 4.27009 7 3.67729 7.63363C3.08449 8.26726 3.15113 9.26687 3.28441 11.2661L3.62662 16.3991C3.80361 19.054 3.89211 20.3815 4.75712 21.1907C5.62212 22 6.95253 22 9.61333 22Z"/><path d="M16.2574 18H3.74268"/><path d="M6.05081 5.06131L6.46143 4.48565C6.6882 4.16771 6.61431 3.72614 6.29638 3.49936C5.97845 3.27258 5.90455 2.83101 6.13133 2.51307L6.54195 1.93741M14.0508 5.06131L14.4614 4.48565C14.6882 4.16771 14.6143 3.72614 14.2964 3.49936C13.9784 3.27258 13.9046 2.83101 14.1313 2.51307L14.5419 1.93741M10.0508 5.06131L10.4614 4.48565C10.6882 4.16771 10.6143 3.72614 10.2964 3.49936C9.97845 3.27258 9.90455 2.83101 10.1313 2.51307L10.5419 1.93741"/><path d="M16.3329 17H17.9999C20.2091 17 21.9999 15.2091 21.9999 13C21.9999 10.7909 20.2091 9 17.9999 9H16.7955"/></g>'};
+const icon = k => `<svg class="icon" viewBox="0 0 24 24" aria-hidden="true">${ic[k]}</svg>`;
 
 /* ---------- Events (home strip + events page) ---------- */
 const MON = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
@@ -114,7 +100,7 @@ if ($('#upnext')) $('#upnext').innerHTML = upcoming.length ? upcoming.slice(0, 3
 
 /* ---------- About: committee ---------- */
 if ($('#committee')) $('#committee').innerHTML = committee.map(r =>
- `<div class="card person"><div class="av" aria-hidden="true">?</div><div><b class="ph">Name to come</b><div class="note">${r}</div></div></div>`).join('');
+ `<div class="card person"><div class="av" aria-hidden="true">Photo to come</div><div><b class="ph">Name to come</b><div class="note">${r}</div></div></div>`).join('');
 
 /* ---------- Support: roles, gifts, membership buttons ---------- */
 if ($('#roles')) $('#roles').innerHTML = roles.map(r => `<div class="card">${icon(r[0])}<h3>${r[1]}</h3><p class="ph" style="margin:0">${r[2]}</p></div>`).join('');
